@@ -1,8 +1,8 @@
 {
-  "out": "public/assets/og/pet-care.jpg",
+  "out": "public/assets/og/pet-care-paused.jpg",
   "photo": "public/assets/atticus-card.jpg",
   "focusY": 0.4,
-  "eyebrow": "Pet care · Manhattan",
-  "headline": "Kind, careful pet care in Manhattan.",
-  "subline": "Dog walking, sitting and overnight care from a Rover Star Sitter."
+  "eyebrow": "Pet care",
+  "headline": "Pet care is paused.",
+  "subline": "I'm not taking new bookings right now."
 }

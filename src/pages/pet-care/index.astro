@@ -1,21 +1,22 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-const pageDescription = "Kind, careful dog walking, sitting, and overnight care in Manhattan. Rover Star Sitter with an enhanced background check. New clients get $20 off their first booking.";
+// Pet care is paused with no restart date. The booking version of this page, with the
+// service area, $20 promo and LocalBusiness schema, is in git history before this change.
+
+const pageDescription = "Aydrian's dog walking, pet sitting and overnight care are paused, and new bookings are closed for now. You can still find another sitter on Rover.";
 ---
 <Layout
-  title="Pet Care in Manhattan"
+  title="Pet Care (Paused)"
   description={pageDescription}
-  ogImage="/assets/og/pet-care.jpg"
-  ogImageAlt="Share card: Kind, careful pet care in Manhattan. Dog walking, sitting and overnight care from a Rover Star Sitter."
+  ogImage="/assets/og/pet-care-paused.jpg"
+  ogImageAlt="Share card: Pet care is paused. I'm not taking new bookings right now."
   ogImageWidth={1200}
   ogImageHeight={630}
   ogImageType="image/jpeg"
   overlayHeader={true}
   preloadImage="/assets/atticus-hero.jpg"
 >
-  <script slot="head" type="application/ld+json" is:raw>{"@context":"https://schema.org","@type":"LocalBusiness","name":"ItsAydrian Pet Care","url":"https://itsaydrian.com/pet-care","email":"howdy@itsaydrian.com","address":{"@type":"PostalAddress","addressLocality":"New York","addressRegion":"NY","addressCountry":"US"},"areaServed":"Manhattan, New York, NY","knowsAbout":["Dog walking","Pet sitting","Overnight pet care"],"sameAs":["https://www.rover.com/sit/aydrih08941"]}</script>
-
   <!-- ============================== HERO ============================== -->
   <section class="hero" aria-labelledby="pet-hero-title">
     <div class="hero-image">
@@ -26,17 +27,18 @@ const pageDescription = "Kind, careful dog walking, sitting, and overnight care 
 
     <div class="container hero-inner">
       <h1 id="pet-hero-title" class="hero-title rise" data-delay="1">
-        Kind, careful<br>pet care in<br><em>Manhattan.</em>
+        Pet care<br>is <em>paused.</em>
       </h1>
       <p class="hero-tagline rise" data-delay="2">
-        Twenty years of experience. Rover Star Sitter. Enhanced background check. And one very honest corgi named Atticus.
+        I'm not taking bookings for walks, sits or overnight care right now, and I don't have a restart date yet. If you need someone sooner, Rover has other sitters, and this link gives new customers a $20 credit.
       </p>
       <div class="hero-cta rise" data-delay="3">
         <a class="btn btn-primary" href="https://www.rover.com/sit/aydrih08941" target="_blank" rel="noopener noreferrer" data-outbound="pets" data-label="Rover pet care">
-          Book on Rover
+          Find a sitter on Rover
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
         </a>
       </div>
+      <p class="hero-note rise" data-delay="3">This is a referral link, so I may get credit when you book.</p>
     </div>
 
     <a href="#services" class="hero-scroll" aria-label="Read on — scroll to services">Read on</a>
@@ -46,7 +48,7 @@ const pageDescription = "Kind, careful dog walking, sitting, and overnight care 
   <section class="section" id="services" aria-labelledby="services-heading">
     <div class="container">
       <header class="section-head rise" style="text-align:center; margin-inline:auto;">
-        <span class="eyebrow">Services</span>
+        <span class="eyebrow">When I'm taking bookings</span>
         <h2 id="services-heading" class="h2">Walks, sits, and <em>overnight care.</em></h2>
       </header>
 
@@ -85,40 +87,7 @@ const pageDescription = "Kind, careful dog walking, sitting, and overnight care 
           <p class="body rise" data-delay="2">
             I'm a Rover Star Sitter, have an enhanced background check, and I treat every dog like I'd want Atticus treated.
           </p>
-          <div class="promo-callout rise" data-delay="3">
-            <span class="pill pill-hot">$20 off first booking</span>
-            <p class="body-sm">New clients get $20 off their first booking when they book through Rover.</p>
-            <a class="btn btn-primary" href="https://www.rover.com/sit/aydrih08941" target="_blank" rel="noopener noreferrer" data-outbound="pets" data-label="Rover pet care">
-              Claim $20 off on Rover
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-            </a>
-          </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================== SERVICE AREA ============================== -->
-  <section class="section" id="area" aria-labelledby="area-heading">
-    <div class="container area-wrap">
-      <span class="eyebrow rise">Service area</span>
-      <h2 id="area-heading" class="h2 rise" data-delay="1">Manhattan — especially Lincoln Square &amp; the Upper West Side.</h2>
-      <p class="lede rise" data-delay="2">
-        I live and work on the Upper West Side, so most of my walks and sits are in Lincoln Square, the Upper West Side, and nearby Manhattan neighborhoods. If you're close by, I can usually be flexible.
-      </p>
-    </div>
-  </section>
-
-  <!-- ============================== CTA BAND ============================== -->
-  <section class="contact-band" aria-label="Book or get in touch">
-    <div class="container">
-      <h2 class="display rise">Ready to meet?</h2>
-      <p class="lede rise" data-delay="1">Book through Rover and we can coordinate the details there.</p>
-      <div class="contact-cta rise" data-delay="2">
-        <a class="btn btn-primary" href="https://www.rover.com/sit/aydrih08941" target="_blank" rel="noopener noreferrer" data-outbound="pets" data-label="Rover pet care">
-          Book on Rover
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-        </a>
       </div>
     </div>
   </section>
@@ -160,29 +129,9 @@ const pageDescription = "Kind, careful dog walking, sitting, and overnight care 
     line-height: 1.6;
   }
 
-  .promo-callout {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    padding: var(--space-4) var(--space-6);
-    background: color-mix(in oklab, var(--accent-hot) 8%, transparent);
-    border: 1px solid color-mix(in oklab, var(--accent-hot) 22%, transparent);
-    border-radius: var(--r-md);
-  }
-
-  .promo-callout .body-sm {
-    color: var(--ink-soft);
-    margin: 0;
-  }
-
-  .area-wrap {
-    max-width: 800px;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
-  .area-wrap .h2 {
-    margin-top: var(--space-2);
+  .hero-note {
+    margin-top: var(--space-4);
+    font-size: var(--fs-14);
+    opacity: 0.8;
   }
 </style>
