@@ -113,6 +113,6 @@ export const UGC_HERO_CLIPS = ['graniph-collab', 'oddfresh-haul', 'osaka-ramen']
 
 // Shown in the hero and the location band. Update when the itinerary changes.
 export const UGC_ON_LOCATION = {
-  places: ['Thailand', 'China', 'Japan', 'Korea'],
+  places: ['Japan', 'Korea'],
   through: 'January 2027',
 };

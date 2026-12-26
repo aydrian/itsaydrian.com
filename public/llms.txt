@@ -4,14 +4,12 @@
 
 ## About
 
-itsaydrian.com is the personal site of Aydrian — a one-person studio for travel advising, pet care, and indie software. The site is built with Astro and deployed on Cloudflare Pages.
+itsaydrian.com is the personal site of Aydrian — a one-person studio for travel advising, pet care, and indie software. The site is built with Astro and deployed on Cloudflare Workers.
 
 ## Key Content Areas
 
 ### Main Site
 - [Homepage](https://itsaydrian.com/) — Overview of the studio and primary offerings
-- [Privacy Policy](https://itsaydrian.com/privacy) — Site-wide privacy policy
-- [Terms of Service](https://itsaydrian.com/terms) — Site-wide terms of service
 
 ### Indie Software
 - [Tiny Maintenance](https://tiny-maintenance.itsaydrian.com) — App site for Tiny Maintenance iOS app
@@ -21,5 +19,5 @@ itsaydrian.com is the personal site of Aydrian — a one-person studio for trave
 
 ## Contact & Presence
 - Site: https://itsaydrian.com
-- Deployed on Cloudflare Pages
+- Deployed on Cloudflare Workers
 - Astro-based static site
