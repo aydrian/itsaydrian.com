@@ -19,6 +19,7 @@ ogImageWidth: 1200
 ogImageHeight: 630
 ---
 
+import AffiliateCta from '../components/AffiliateCta.astro';
 import DykerHeightsRouteMap from '../components/DykerHeightsRouteMap.astro';
 import GearCard from '../components/GearCard.astro';
 import { GEAR, GEAR_DISCLOSURE } from '../data/dyker-gear';
@@ -97,6 +98,27 @@ Do it yourself if you are comfortable on the subway, you want to go at your own 
 Pay for the tour if you are traveling with kids or older family, if you are visiting for a short window and do not want to burn two hours on transit, or if you want the stories behind the houses. The bus tours exist because getting there from Midtown is genuinely annoying, and that is a real problem worth paying to skip.
 
 If you want the cheapest version of the guided experience, take the $35 walking tour. You get a local guide and the history, you skip the bus ride, and you are already standing where you need to be.
+
+<AffiliateCta
+  location="tour-or-no-tour"
+  heading="Going with a tour?"
+  offers={[
+    {
+      id: "dyker-bus-tour",
+      label: "Bus tour on Viator",
+      href: "https://www.viator.com/tours/New-York-City/Christmas-Lights-in-Dyker-Heights-Brooklyn/d687-11569P5?pid=P00058688&uid=U00655990&mcid=58086&medium=link&campaign=blog-dyker-cta",
+      note: "By bus: about four hours, round trip from Manhattan. The better pick with kids or older family.",
+    },
+    {
+      id: "dyker-walking-tour",
+      label: "Walking tour on GetYourGuide",
+      href: "https://www.getyourguide.com/brooklyn-l2034/new-york-city-dyker-heights-holiday-lights-walking-tour-t263037/?partner_id=UBHY2VI&travel_agent=1&cmp=blog-dyker-cta",
+      note: "On foot: 90 minutes and about 3 miles at a quick pace, so skip it with kids or slow walkers. It meets in Bay Ridge.",
+    },
+  ]}
+>
+  These are the two marketplace tours from the comparison above. If you would rather book direct with the locals, those links are up there too.
+</AffiliateCta>
 
 ## Before you go
 

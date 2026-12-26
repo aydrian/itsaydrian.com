@@ -26,6 +26,7 @@ video:
   duration: "PT8M29S"
 ---
 
+import AffiliateCta from '../components/AffiliateCta.astro';
 import GearCard from '../components/GearCard.astro';
 import YouTubeEmbed from '../components/YouTubeEmbed.astro';
 import YokaiBenchMap from '../components/YokaiBenchMap.astro';
@@ -47,7 +48,7 @@ Heads up: some of the links in this post are affiliate links, which means if you
 
 ## How to get to Fukusaki
 
-From Osaka, take the JR Special Rapid west to Himeji. At Himeji, switch to the JR Bantan Line heading north and ride it to Fukusaki Station. Plan on about an hour and a half, plus the transfer.
+From Osaka, take the JR Special Rapid west to Himeji. At Himeji, switch to the JR Bantan Line heading north and ride it to Fukusaki Station. Plan on about an hour and a half, plus the transfer. Since you are changing trains at Himeji anyway, you can also <a href="#make-it-a-day-with-himeji-castle">make it a day with Himeji Castle</a>.
 
 Say hi to the kappa when you arrive. His name is Gajiro, he lives in a water tank in front of the station, and every 15 minutes he rises out of the water holding a welcome sign. The shows run at 7, 22, 37, and 52 minutes past the hour, from 7:07 a.m. to 8:07 p.m. I caught the 10:07, and it is a very good start to a day of yokai.
 
@@ -142,9 +143,37 @@ I made a field guide video of the day, with every bench, the story behind each y
 
 You change trains at Himeji either way, and Himeji Castle is one of the best castles in Japan. It is an easy walk from the station. If you want to turn the trip into a full day, or stay the night in Himeji, a guided tour gets you the history without the guesswork.
 
-**By bike:** the <a href="https://www.viator.com/tours/Himeji/Himeji-Castle-Half-Day-Walking-Tour/d50592-63670P43?pid=P00058688&uid=U00655990&mcid=58086&medium=link&campaign=blog-fukusaki" target="_blank" rel="sponsored nofollow noopener noreferrer">Himeji Castle easy bike tour</a> on Viator is a four-hour small-group ride, capped at six people, with the rental bike included and a matcha tea ceremony along the way. It meets at the 7-Eleven by the north exit of JR Himeji Station. If you liked the idea of seeing Fukusaki by bike, this is the same idea with a castle at the end.
+<PhotoPair caption="Himeji Castle, with and without me in the way.">
+  <picture>
+    <source type="image/webp" srcset="/images/fukusaki/fukusaki-himeji-castle-selfie-680.webp 680w, /images/fukusaki/fukusaki-himeji-castle-selfie-1200.webp 1200w" sizes="(max-width: 720px) 46vw, 340px" />
+    <img src="/images/fukusaki/fukusaki-himeji-castle-selfie.jpg" alt="A selfie of Aydrian in glasses and a navy hoodie, on the wide open grounds in front of Himeji Castle under a cloudy sky." width="680" height="907" loading="lazy" decoding="async" />
+  </picture>
+  <picture>
+    <source type="image/webp" srcset="/images/fukusaki/fukusaki-himeji-castle-680.webp 680w, /images/fukusaki/fukusaki-himeji-castle-1200.webp 1200w" sizes="(max-width: 720px) 46vw, 340px" />
+    <img src="/images/fukusaki/fukusaki-himeji-castle.jpg" alt="Himeji Castle's white, many-tiered main keep on its stone base, rising above bare winter trees under a cloudy sky." width="680" height="907" loading="lazy" decoding="async" />
+  </picture>
+</PhotoPair>
 
-**On foot:** the <a href="https://www.getyourguide.com/himeji-l88651/himeji-castle-guided-tour-with-samurai-history-expert-t1144877/?partner_id=UBHY2VI&travel_agent=1&cmp=blog-fukusaki" target="_blank" rel="sponsored nofollow noopener noreferrer">guided castle tour with a samurai history expert</a> on GetYourGuide is about three hours and meets in front of the Sakuramon Bridge at the castle.
+<AffiliateCta
+  location="himeji-castle"
+  heading="Two ways to see the castle"
+  offers={[
+    {
+      id: "fukusaki-himeji-bike-tour",
+      label: "Bike tour on Viator",
+      href: "https://www.viator.com/tours/Himeji/Himeji-Castle-Half-Day-Walking-Tour/d50592-63670P43?pid=P00058688&uid=U00655990&mcid=58086&medium=link&campaign=blog-fukusaki-cta",
+      note: "By bike: four hours, six people at most, with the rental bike and a matcha tea ceremony included. Meets at the 7-Eleven by the north exit of JR Himeji Station.",
+    },
+    {
+      id: "fukusaki-himeji-castle-tour",
+      label: "Castle tour on GetYourGuide",
+      href: "https://www.getyourguide.com/himeji-l88651/himeji-castle-guided-tour-with-samurai-history-expert-t1144877/?partner_id=UBHY2VI&travel_agent=1&cmp=blog-fukusaki-cta",
+      note: "On foot: about three hours with a samurai history expert. Meets in front of the Sakuramon Bridge at the castle.",
+    },
+  ]}
+>
+  If you liked the idea of seeing Fukusaki by bike, the bike tour is the same idea with a castle at the end.
+</AffiliateCta>
 
 ## Say howdy
 

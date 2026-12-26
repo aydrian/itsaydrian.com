@@ -103,6 +103,8 @@ Personal site for ItsAydrian LLC. Astro 7 site with Cloudflare Workers adapter. 
 - Each used category gets a page at `/blog/category/<slug>/` (intro text in `categoryDescriptions` in `src/data/blog.ts`)
 - Posts with 4+ `##` headings get an automatic "In this post" table of contents; reading time is estimated from the MDX source
 - Post pages end with: trip CTA → share buttons (`ShareButtons.astro`) → author box (`AuthorBox.astro`, profiles in `src/data/author.ts`) → related posts (same category first) → subscribe form
+- Mid-post affiliate card: `<AffiliateCta>` (`src/components/AffiliateCta.astro`, usage in its docstring), placed where the reader decides whether to book. No prices in the copy, a separate `campaign=`/`cmp=` value per placement, and Amazon links need `disclosure` set to Amazon's exact sentence. Not for `/ugc/`
+- CTA tracking: `data-cta` on a link sends `cta_click` with `cta_id`, `cta_label` (`data-label` or the link text) and `cta_location` (the page path, plus `#<spot>` when `data-cta-location` is set)
 - RSS feed: `/rss.xml` (`src/pages/rss.xml.ts`), linked from every page's `<head>`
 
 ### Share images (OG cards)

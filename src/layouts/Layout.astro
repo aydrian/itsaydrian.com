@@ -103,11 +103,13 @@ import '../styles/global.css';
         const label = anchor.dataset.label || textLabel || anchor.getAttribute("aria-label") || "";
 
         if (anchor.dataset.cta) {
+          // data-cta-location names the spot on the page, for pages with more than one CTA
+          const spot = anchor.dataset.ctaLocation;
           (window as any).gtag("event", "cta_click", {
             cta_id: anchor.dataset.cta,
             cta_label: label,
             link_url: anchor.href,
-            cta_location: location.pathname,
+            cta_location: spot ? `${location.pathname}#${spot}` : location.pathname,
             transport_type: "beacon",
           });
         }

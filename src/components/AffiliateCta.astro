@@ -1,0 +1,151 @@
+---
+/**
+ * Affiliate callout for the middle of a blog post. Place it where the reader
+ * is deciding whether to book, not at the end (PostCta covers that spot):
+ *
+ *   <AffiliateCta
+ *     location="tour-or-no-tour"
+ *     heading="Short question or offer"
+ *     offers={[
+ *       { id: "post-offer-name", label: "Button text", href: "https://…", note: "What it is, no prices" },
+ *     ]}
+ *   >
+ *     Optional sentence or two of context.
+ *   </AffiliateCta>
+ *
+ * Clicks send cta_click with cta_id (offer id), cta_label (button text) and
+ * cta_location (page path + "#" + location), through the tracker in Layout.
+ * Give each link its own campaign= (Viator) or cmp= (GetYourGuide) value so
+ * bookings from the card can be told apart from the inline links.
+ */
+interface Offer {
+  /** cta_id in GA. Keep it unique across the site, e.g. "dyker-bus-tour". */
+  id: string;
+  label: string;
+  href: string;
+  note: string;
+}
+
+interface Props {
+  heading: string;
+  /** One or two offers. */
+  offers: [Offer] | [Offer, Offer];
+  /** Where the card sits in the post, e.g. "tour-or-no-tour". Unique per page. */
+  location: string;
+  /** Shown above the links. Amazon links need Amazon's exact sentence here. */
+  disclosure?: string;
+}
+
+const {
+  heading,
+  offers,
+  location,
+  disclosure = "These are affiliate links. If you book through them, I may earn a commission at no extra cost to you.",
+} = Astro.props;
+
+const headingId = `affiliate-cta-${location}`;
+---
+
+<aside class="affiliate-cta" aria-labelledby={headingId}>
+  <h3 class="affiliate-cta-title" id={headingId}>{heading}</h3>
+  {Astro.slots.has('default') && <div class="affiliate-cta-body"><slot /></div>}
+  <p class="affiliate-cta-disclosure">{disclosure}</p>
+  <div class:list={['affiliate-cta-offers', offers.length > 1 && 'is-pair']}>
+    {offers.map((offer) => (
+      <div class="affiliate-cta-offer">
+        <p class="affiliate-cta-note">{offer.note}</p>
+        <a
+          class="btn btn-primary"
+          href={offer.href}
+          target="_blank"
+          rel="sponsored nofollow noopener noreferrer"
+          data-cta={offer.id}
+          data-cta-location={location}
+          data-label={offer.label}
+          data-outbound="affiliate-cta"
+        >
+          {offer.label}
+        </a>
+      </div>
+    ))}
+  </div>
+</aside>
+
+<style>
+  .affiliate-cta {
+    margin-block: var(--space-10);
+    padding: var(--space-8);
+    background: var(--bg-card);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* The nested selectors outrank the post page's .prose element styles. */
+  .affiliate-cta .affiliate-cta-title {
+    margin: 0 0 var(--space-3);
+    text-wrap: balance;
+  }
+
+  .affiliate-cta .affiliate-cta-body,
+  .affiliate-cta .affiliate-cta-body :global(p) {
+    margin: 0;
+    font-size: var(--fs-16);
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .affiliate-cta .affiliate-cta-disclosure {
+    margin: var(--space-3) 0 0;
+    font-size: var(--fs-14);
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .affiliate-cta-offers {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    margin-top: var(--space-6);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--rule);
+  }
+
+  .affiliate-cta-offer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  /* Long labels wrap instead of running past the card. */
+  .affiliate-cta-offer .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .affiliate-cta .affiliate-cta-note {
+    margin: 0;
+    font-size: var(--fs-16);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  @media (min-width: 640px) {
+    .affiliate-cta-offers.is-pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .affiliate-cta {
+      padding: var(--space-6);
+    }
+    .affiliate-cta-offer .btn {
+      width: 100%;
+    }
+  }
+</style>
