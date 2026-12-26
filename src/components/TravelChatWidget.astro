@@ -495,6 +495,9 @@
       if (!submitBtn || !status) return;
       if (isSubmitted) return;
 
+      // Read the fields before disabling them: FormData skips disabled inputs
+      const formData = new FormData(form);
+
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending…';
       status.hidden = true;
@@ -504,17 +507,16 @@
       formInputs.forEach((el) => (el as HTMLInputElement).disabled = true);
 
       try {
-        const res = await fetch('/api/contact', {
+        const res = await fetch('/api/contact/', {
           method: 'POST',
-          body: new FormData(form),
+          body: formData,
         });
         const data = await res.json() as { success: boolean; error?: string };
 
         if (data.success) {
           isSubmitted = true;
-          const formData2 = new FormData(form);
-          const name = formData2.get('name') as string;
-          const destination = formData2.get('destination') as string;
+          const name = formData.get('name') as string;
+          const destination = formData.get('destination') as string;
 
           const tripLabel = destination ? `${name}'s ${destination} trip` : `${name}'s trip`;
 
