@@ -4,7 +4,7 @@
  * is deciding whether to book, not at the end (PostCta covers that spot):
  *
  *   <AffiliateCta
- *     location="getting-there"
+ *     location="tour-or-no-tour"
  *     heading="Short question or offer"
  *     offers={[
  *       { id: "post-offer-name", label: "Button text", href: "https://…", note: "What it is, no prices" },
@@ -30,7 +30,7 @@ interface Props {
   heading: string;
   /** One or two offers. */
   offers: [Offer] | [Offer, Offer];
-  /** Where the card sits in the post, e.g. "getting-there". Unique per page. */
+  /** Where the card sits in the post, e.g. "tour-or-no-tour". Unique per page. */
   location: string;
   /** Shown above the links. Amazon links need Amazon's exact sentence here. */
   disclosure?: string;
