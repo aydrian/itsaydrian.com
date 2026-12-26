@@ -77,17 +77,6 @@ export const PICKS: Pick[] = [
     added: "2026-05-31",
   },
   {
-    slug: "burrito-plush",
-    name: "Hide and Seek Plush Burrito",
-    category: "toys",
-    link: "https://link.amazon/B0bYB0Ppf",
-    atticus:
-      "A BURRITO WITH SQUEAKY AVOCADOS INSIDE! This is basically my dream toy! I love pulling out the little avocado friends and then putting them back in (okay, my human helps with that part). They crinkle AND squeak! Perfect for when I want to show everyone my toy-hunting skills!",
-    human: "Puzzle, squeaker and crinkle in one. The combination that holds his attention.",
-    bestFor: ["puzzle toys"],
-    added: "2026-05-31",
-  },
-  {
     slug: "etta-crunchy-chews",
     name: "etta says! Premium Crunchy Dog Chews",
     category: "treats",
