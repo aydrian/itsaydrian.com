@@ -52,11 +52,11 @@ Required repository secrets:
 │   ├── scripts/     # Client-side JS
 │   └── styles/      # Global CSS
 ├── astro.config.mjs
-└── wrangler.jsonc   # Cloudflare Worker config
+└── cloudflare.config.ts # Cloudflare Worker config
 ```
 
 ## Tech Stack
 
 - [Astro](https://astro.build/)
 - [@astrojs/cloudflare](https://docs.astro.build/en/guides/integrations-guide/cloudflare/)
-- [Wrangler](https://developers.cloudflare.com/workers/wrangler/)
+- [Cloudflare CLI (cf)](https://developers.cloudflare.com/cf/)

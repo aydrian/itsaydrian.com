@@ -4,10 +4,12 @@
 Personal site for ItsAydrian LLC. Astro 7 site with Cloudflare Workers adapter. Deployed to Cloudflare via GitHub Actions.
 
 ## Tech Stack
-- Astro 7.0.9 with `@astrojs/cloudflare`, `@astrojs/mdx`, `@astrojs/sitemap`
+- Astro 7.5.3 with `@astrojs/cloudflare`, `@astrojs/mdx`, `@astrojs/sitemap`
 - TypeScript (ES modules, `type: "module"`)
 - Bun for package management and scripts
-- Wrangler 4.110.0 for Cloudflare Workers types/deploy
+- `cf` CLI 1.4.0 for Cloudflare Workers types/deploy (replaced Wrangler with `@astrojs/cloudflare` 15)
+- Node 22.23.4 or newer
+- Keep `package-lock.json` (used by CI and Dependabot) and `bun.lock` in sync when changing packages
 - Cloudflare Pages/Workers deployment via GitHub Actions
 
 ## Commands
@@ -15,7 +17,7 @@ Personal site for ItsAydrian LLC. Astro 7 site with Cloudflare Workers adapter. 
 - `bun dev` — start dev server
 - `bun run build` — production build
 - `bun run preview` — build + preview
-- `bun run deploy` — build + wrangler deploy (manual)
+- `bun run deploy` — build + `cf deploy` (manual)
 
 ## Project Structure
 - `src/layouts/Layout.astro` — base layout with meta, nav, footer, theme
@@ -27,7 +29,7 @@ Personal site for ItsAydrian LLC. Astro 7 site with Cloudflare Workers adapter. 
 - `src/posts/*.mdx` — MDX blog posts
 - `public/` — static assets
 - `astro.config.mjs` — Astro config
-- `wrangler.jsonc` — Cloudflare config
+- `cloudflare.config.ts` — Cloudflare config
 
 ## Key Conventions
 
