@@ -1,0 +1,297 @@
+---
+// Brief form for the UGC pages. Posts to /api/brief/, which stores the brief
+// and forwards it. `formId` is the form_id sent with the generate_lead event.
+interface Props {
+  formId: string;
+  deliverables: string[];
+  usage: string[];
+  /** Must include 'Not sure yet', which is selected by default. */
+  budgets: string[];
+  timelinePlaceholder: string;
+  messagePlaceholder: string;
+}
+
+const { formId, deliverables, usage, budgets, timelinePlaceholder, messagePlaceholder } = Astro.props;
+---
+
+<form class="brief-form rise" id="brief-form" data-form-id={formId} novalidate>
+  <div class="brief-row">
+    <div class="brief-field">
+      <label for="brief-name">Your name</label>
+      <input id="brief-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+    </div>
+    <div class="brief-field">
+      <label for="brief-email">Email</label>
+      <input id="brief-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+    </div>
+  </div>
+
+  <div class="brief-row">
+    <div class="brief-field">
+      <label for="brief-brand">Brand or company</label>
+      <input id="brief-brand" name="brand" type="text" autocomplete="organization" required maxlength="120" />
+    </div>
+    <div class="brief-field">
+      <label for="brief-product">Product link <span class="brief-optional">(optional)</span></label>
+      <input id="brief-product" name="product" type="url" inputmode="url" placeholder="https://" maxlength="500" />
+    </div>
+  </div>
+
+  <fieldset class="brief-field brief-checks">
+    <legend>What do you need? <span class="brief-optional">(pick any)</span></legend>
+    <div class="brief-check-grid">
+      {deliverables.map((opt, i) => (
+        <label class="brief-check" for={`brief-deliv-${i}`}>
+          <input id={`brief-deliv-${i}`} type="checkbox" name="deliverables" value={opt} />
+          <span>{opt}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div class="brief-row brief-row-3">
+    <div class="brief-field">
+      <label for="brief-usage">Where will it run?</label>
+      <select id="brief-usage" name="usage">
+        {usage.map((opt) => <option value={opt}>{opt}</option>)}
+      </select>
+    </div>
+    <div class="brief-field">
+      <label for="brief-budget">Budget</label>
+      <select id="brief-budget" name="budget">
+        {budgets.map((opt) => <option value={opt} selected={opt === 'Not sure yet'}>{opt}</option>)}
+      </select>
+    </div>
+    <div class="brief-field">
+      <label for="brief-timeline">Timeline <span class="brief-optional">(optional)</span></label>
+      <input id="brief-timeline" name="timeline" type="text" placeholder={timelinePlaceholder} maxlength="120" />
+    </div>
+  </div>
+
+  <div class="brief-field">
+    <label for="brief-message">The brief</label>
+    <textarea id="brief-message" name="message" rows="6" required maxlength="5000" placeholder={messagePlaceholder}></textarea>
+  </div>
+
+  <div class="brief-hp" aria-hidden="true">
+    <label for="brief-website">Website</label>
+    <input id="brief-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="brief-actions">
+    <button type="submit" class="btn btn-primary btn-lg brief-submit">
+      <span class="brief-submit-text">Send the brief</span>
+      <span class="brief-submit-loading" hidden>Sending…</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
+    <p class="brief-status" role="status" aria-live="polite" hidden></p>
+  </div>
+</form>
+
+<script>
+  const track = (name: string, params: Record<string, string>) => {
+    const gtag = (window as any).gtag;
+    if (typeof gtag === 'function') gtag('event', name, { page_path: location.pathname, ...params });
+  };
+
+  const form = document.getElementById('brief-form') as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.brief-status')!;
+    const submit = form.querySelector<HTMLButtonElement>('.brief-submit')!;
+    const submitText = form.querySelector<HTMLElement>('.brief-submit-text')!;
+    const submitLoading = form.querySelector<HTMLElement>('.brief-submit-loading')!;
+
+    const show = (type: 'success' | 'error', message: string) => {
+      status.hidden = false;
+      status.dataset.type = type;
+      status.textContent = message;
+    };
+
+    const setLoading = (loading: boolean) => {
+      submit.disabled = loading;
+      submitText.hidden = loading;
+      submitLoading.hidden = !loading;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.hidden = true;
+
+      if (!form.checkValidity()) {
+        const firstInvalid = form.querySelector<HTMLElement>(':invalid');
+        firstInvalid?.focus();
+        show('error', 'Please fill in your name, email, brand and the brief.');
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const res = await fetch('/api/brief/', { method: 'POST', body: new FormData(form) });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.success) {
+          track('generate_lead', { form_id: form.dataset.formId ?? 'ugc_brief' });
+          form.reset();
+          show('success', "Got it. I'll reply by email with a quote and a plan.");
+        } else {
+          show('error', data.error || 'Something went wrong. Please try again, or email howdy@itsaydrian.com.');
+        }
+      } catch {
+        show('error', 'Something went wrong. Please try again, or email howdy@itsaydrian.com.');
+      } finally {
+        setLoading(false);
+      }
+    });
+  }
+</script>
+
+<style>
+  .brief-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-8);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-xl);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-sm);
+  }
+
+  @media (max-width: 640px) {
+    .brief-form { padding: var(--space-4); }
+  }
+
+  .brief-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .brief-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  @media (max-width: 720px) {
+    .brief-row, .brief-row-3 { grid-template-columns: 1fr; }
+  }
+
+  .brief-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .brief-field label,
+  .brief-field legend {
+    font-size: var(--fs-14);
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .brief-optional { color: var(--ink-faint); font-weight: 400; }
+
+  .brief-field input[type="text"],
+  .brief-field input[type="email"],
+  .brief-field input[type="url"],
+  .brief-field select,
+  .brief-field textarea {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-md);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: var(--fs-16);
+    line-height: 1.5;
+    transition: border-color var(--dur-fast) var(--ease-out-quart), box-shadow var(--dur-fast) var(--ease-out-quart);
+  }
+
+  .brief-field input[type="text"],
+  .brief-field input[type="email"],
+  .brief-field input[type="url"],
+  .brief-field select { height: 50px; }
+
+  .brief-field textarea { resize: vertical; min-height: 140px; }
+
+  .brief-field input:focus-visible,
+  .brief-field select:focus-visible,
+  .brief-field textarea:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent);
+  }
+
+  .brief-checks {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .brief-checks legend { margin-bottom: var(--space-2); padding: 0; }
+
+  .brief-check-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .brief-check {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+  }
+
+  .brief-check input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .brief-check span {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-pill);
+    font-size: var(--fs-14);
+    color: var(--ink-soft);
+    background: var(--bg);
+    transition: background var(--dur-fast) var(--ease-out-quart), color var(--dur-fast) var(--ease-out-quart), border-color var(--dur-fast) var(--ease-out-quart);
+  }
+
+  .brief-check input:checked + span {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+
+  .brief-check input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .brief-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .brief-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .brief-submit:disabled { opacity: 0.7; cursor: progress; }
+
+  .brief-status {
+    font-size: var(--fs-14);
+    margin: 0;
+  }
+
+  .brief-status[data-type="success"] { color: var(--accent); }
+  .brief-status[data-type="error"] { color: var(--accent-hot); }
+</style>

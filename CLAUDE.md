@@ -107,6 +107,10 @@ Personal site for ItsAydrian LLC. Astro 7 site with Cloudflare Workers adapter. 
 - CTA tracking: `data-cta` on a link sends `cta_click` with `cta_id`, `cta_label` (`data-label` or the link text) and `cta_location` (the page path, plus `#<spot>` when `data-cta-location` is set)
 - RSS feed: `/rss.xml` (`src/pages/rss.xml.ts`), linked from every page's `<head>`
 
+### UGC pages
+- `/ugc/` (product, food, travel) and `/ugc/tech/` (software companies) share `src/styles/ugc.css`, `src/scripts/ugc.ts` and the `UgcBriefForm.astro` component. Check both pages after changing any of them
+- Tech page content is in `src/data/ugc-tech.ts`: add software videos to `TECH_CLIPS`, and edit or null `TECH_OFFER` (the limited offer hides itself after `bookBy`)
+
 ### Share images (OG cards)
 - Blog posts get a 1200x630 share card in the site style: domain, category eyebrow, Instrument Serif headline, Inter subline, full-bleed photo on the right, optional row of round image chips
 - Generator: `tools/og-card/og_card.py` (Python + Pillow, run through `uv`, which installs Pillow automatically). Fonts and their OFL licenses are in `tools/og-card/fonts/`

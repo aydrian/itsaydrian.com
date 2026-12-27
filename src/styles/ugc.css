@@ -1,0 +1,397 @@
+/* Shared by /ugc/ and /ugc/tech/. The brief form's styles are in UgcBriefForm.astro. */
+
+/* ---------- Hero ---------- */
+/* The hero photo is a vertical selfie, so on wide screens it takes the right
+   side of the hero and fades into the dark background behind the type,
+   instead of being stretched full-bleed under it. */
+.ugc-hero .hero-image { overflow: hidden; }
+.ugc-hero .hero-image picture { display: block; height: 100%; }
+.ugc-hero .hero-image img { object-position: 50% 32%; transform-origin: 60% 40%; }
+
+@media (min-width: 900px) {
+  .ugc-hero .hero-image {
+    left: 50%;
+    /* Fade the photo itself into the hero background, so there is no edge to
+       show. The fade is short so the phone in the selfie stays visible. */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 7%, #000 18%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 7%, #000 18%);
+  }
+  .ugc-hero .hero-image::after {
+    background:
+      linear-gradient(90deg, rgba(10, 12, 16, 0.45) 0%, rgba(10, 12, 16, 0) 22%),
+      linear-gradient(180deg, rgba(8, 10, 15, 0.55) 0%, rgba(8, 10, 15, 0) 22%),
+      linear-gradient(180deg, rgba(8, 10, 15, 0) 62%, rgba(8, 10, 15, 0.6) 88%, rgba(8, 10, 15, 0.9) 100%);
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .ugc-hero .hero-image { left: 52%; }
+}
+
+@media (max-width: 899px) {
+  /* Photo stacked above the type: it fills the top of the hero and fades
+     out where the headline starts, so the text never sits on the face. */
+  .ugc-hero { min-height: auto; }
+  .ugc-hero .hero-image {
+    bottom: auto;
+    height: 38vh;
+    height: 38svh;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  }
+  .ugc-hero .hero-image img { object-position: 50% 28%; }
+  .ugc-hero .hero-inner { padding-top: calc(30vh - 88px); padding-top: calc(30svh - 88px); }
+  .ugc-hero .hero-image::after {
+    background:
+      linear-gradient(180deg, rgba(8, 10, 15, 0.5) 0%, rgba(8, 10, 15, 0) 24%, rgba(10, 12, 16, 0.4) 60%, #0a0c10 100%);
+  }
+}
+
+/* Three clip posters in the hero, so a brand sees work before scrolling.
+   Phones: a row under the headline. Wide screens: the right column, over
+   the bottom of the photo, below the face. */
+.ugc-hero .ugc-hero-clips {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-6) 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 104px));
+  gap: var(--space-3);
+}
+
+.ugc-hero-clips a {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  outline: 1px solid rgba(244, 239, 238, 0.18);
+  transition: transform var(--dur-fast) var(--ease-out-quart);
+}
+
+.ugc-hero-clips a:hover,
+.ugc-hero-clips a:focus-visible { transform: translateY(-3px); }
+
+.ugc-hero-clips img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ugc-hero-clip-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(10, 12, 16, 0.6);
+  color: #fff;
+  backdrop-filter: blur(4px);
+}
+
+@media (min-width: 900px) {
+  .ugc-hero .hero-inner > .ugc-hero-clips {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: end;
+    justify-self: end;
+    margin: 0;
+    grid-template-columns: repeat(3, 132px);
+    gap: var(--space-4);
+  }
+  /* Keep the title, tagline and buttons in the left column's natural order. */
+  .ugc-hero .hero-inner > .hero-title { grid-row: 1; }
+  .ugc-hero .hero-inner > .hero-tagline { grid-row: 2; }
+  .ugc-hero .hero-inner > .hero-cta { grid-row: 3; }
+  .ugc-hero .hero-inner > .ugc-location { grid-row: 4; }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .ugc-hero .hero-inner > .ugc-hero-clips { grid-template-columns: repeat(3, 104px); gap: var(--space-3); }
+}
+
+@media (max-width: 899px) {
+  /* On phones the buttons come right after the clips, so the main action is on the first screen. */
+  .ugc-hero .hero-inner > .hero-cta { order: 1; margin-top: var(--space-6); }
+  .ugc-hero .hero-inner > .hero-tagline { order: 2; }
+  .ugc-hero .hero-inner > .ugc-location { order: 3; }
+  .ugc-hero .hero-title { font-size: clamp(2.5rem, 10vw, 3.25rem); }
+}
+
+.ugc-location {
+  margin-top: var(--space-8);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-14);
+  color: rgba(244, 239, 238, 0.85);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.ugc-location-pin {
+  color: var(--accent-hot);
+  flex-shrink: 0;
+}
+
+/* ---------- Work grid ---------- */
+.ugc-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-10) var(--space-8);
+}
+
+@media (max-width: 960px) {
+  .ugc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .ugc-grid { grid-template-columns: 1fr; max-width: 340px; margin-inline: auto; }
+}
+
+.ugc-clip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ugc-clip-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ugc-clip-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.ugc-clip-format { font-size: var(--fs-14); color: var(--ink-faint); }
+
+.ugc-clip h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-24);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.ugc-clip p {
+  font-size: var(--fs-14);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* ---------- Formats ---------- */
+.ugc-formats {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-6);
+}
+
+.ugc-format {
+  padding: var(--space-6);
+  border: 1px solid var(--rule);
+  background: var(--bg-card);
+  border-radius: var(--r-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ugc-format h3 {
+  font-size: var(--fs-18);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ugc-format p {
+  font-size: var(--fs-14);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* ---------- Why ---------- */
+.ugc-why {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.ugc-why .section-head { margin-bottom: 0; }
+
+.ugc-why-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-size: var(--fs-18);
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.ugc-why-body .card-meta { margin-top: var(--space-2); }
+
+.ugc-clip-link { margin-top: var(--space-1); }
+
+@media (max-width: 860px) {
+  .ugc-why { grid-template-columns: 1fr; gap: var(--space-6); }
+}
+
+/* ---------- Usage ---------- */
+.ugc-usage {
+  margin: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.ugc-usage-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) 1fr;
+  gap: var(--space-6);
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--rule);
+}
+
+.ugc-usage dt {
+  font-family: var(--font-display);
+  font-size: var(--fs-24);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.ugc-usage dd {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.65;
+  max-width: 60ch;
+  align-self: center;
+}
+
+@media (max-width: 640px) {
+  .ugc-usage-row { grid-template-columns: 1fr; gap: var(--space-2); }
+}
+
+/* ---------- Testimonials ---------- */
+.ugc-quotes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-8);
+}
+
+.ugc-quotes blockquote {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ugc-quotes p {
+  font-family: var(--font-display);
+  font-size: var(--fs-24);
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.ugc-quotes footer { font-size: var(--fs-14); color: var(--ink-soft); }
+
+/* ---------- Process ---------- */
+.ugc-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-8);
+}
+
+.ugc-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ugc-step-num { font-size: var(--fs-14); font-weight: 600; color: var(--accent); }
+
+.ugc-steps h3 {
+  font-size: var(--fs-20);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ugc-steps p {
+  font-size: var(--fs-14);
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* ---------- FAQ ---------- */
+.ugc-faq { max-width: 880px; }
+
+.ugc-faq-list { border-top: 1px solid var(--rule-strong); }
+
+.ugc-faq-item { border-bottom: 1px solid var(--rule); }
+
+.ugc-faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: var(--fs-24);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.ugc-faq-item summary::-webkit-details-marker { display: none; }
+
+.ugc-faq-item summary::after {
+  content: '+';
+  flex: none;
+  font-family: var(--font-body);
+  font-size: var(--fs-24);
+  color: var(--accent);
+  transition: transform var(--dur-fast) var(--ease-out-quart);
+}
+
+.ugc-faq-item[open] summary::after { transform: rotate(45deg); }
+
+.ugc-faq-item summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: var(--r-sm);
+}
+
+.ugc-faq-item p {
+  margin: 0;
+  padding-bottom: var(--space-6);
+  max-width: 65ch;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+  .ugc-faq-item summary { font-size: var(--fs-20); padding-block: var(--space-4); }
+}
+
+/* ---------- Brief form ---------- */
+.ugc-brief { max-width: 880px; }
+
+.ugc-brief .lede a { color: var(--accent); }

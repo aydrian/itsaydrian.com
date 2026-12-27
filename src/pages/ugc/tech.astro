@@ -1,0 +1,543 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ShortEmbed from '../../components/ShortEmbed.astro';
+import UgcBriefForm from '../../components/UgcBriefForm.astro';
+import { UGC_CLIPS, UGC_ON_LOCATION } from '../../data/ugc-portfolio';
+import { TECH_CLIPS, TECH_FALLBACK_CLIPS, TECH_OFFER } from '../../data/ugc-tech';
+import '../../styles/ugc.css';
+
+const pageTitle = 'UGC Creator for Tech and Software Companies';
+const pageDescription = "UGC videos for software, apps and developer tools. I'm a former developer advocate, so I use your product first and show it working on camera.";
+const SITE = 'https://itsaydrian.com';
+const PERSON_REF = { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Aydrian Howard', url: `${SITE}/` };
+
+const places = UGC_ON_LOCATION.places;
+const placesText = places.length > 1 ? `${places.slice(0, -1).join(', ')} and ${places[places.length - 1]}` : places[0];
+
+const clips = [
+  ...TECH_CLIPS,
+  ...TECH_FALLBACK_CLIPS.flatMap((slug) => UGC_CLIPS.filter((c) => c.slug === slug)),
+].slice(0, 3);
+
+// The offer closes when January 13 (say) is over everywhere on Earth.
+const offerEnds = TECH_OFFER ? new Date(`${TECH_OFFER.bookBy}T23:59:59-12:00`) : null;
+const offerOpen = offerEnds !== null && offerEnds.getTime() > Date.now();
+const formatDay = (day: string) =>
+  new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+const FORMATS = [
+  { title: 'Product demo', body: 'One feature, one problem it solves, and a real screen recording of it working.' },
+  { title: 'Launch video', body: 'What shipped, who it helps and how to try it, short enough for a feed.' },
+  { title: 'First-run walkthrough', body: 'I sign up as a new user and film the path to the first useful result.' },
+  { title: 'Concept explainer', body: 'A technical idea your buyers trip over, explained in plain language and shown on screen.' },
+  { title: 'Technical demo', body: 'Up to three minutes with code that runs, for an audience that will check.' },
+  { title: 'Hook variations', body: 'Three different openings on every video, so your ads team can test the first three seconds.' },
+];
+
+const DELIVERABLE_OPTIONS = ['Product demo', 'Launch video', 'First-run walkthrough', 'Concept explainer', 'Technical demo with code', 'Raw footage'];
+const USAGE_OPTIONS = ['Organic only', 'Paid ads', 'Ads from your account', 'Not sure yet'];
+const BUDGET_OPTIONS = ['Under $1,000', '$1,000 to $2,500', '$2,500 to $5,000', '$5,000+', 'Not sure yet'];
+
+// Answers here are rendered on the page and as FAQPage structured data, so keep them in sync by editing only this list.
+const FAQS = [
+  {
+    q: 'What kinds of tech products do you cover?',
+    a: 'Software, apps, APIs, developer tools and online services. If a person signs up for it, logs into it or installs it, I can probably film it. For hardware, tell me where it ships from and I will let you know if the timing works.',
+  },
+  {
+    q: 'Do you use the product before filming?',
+    a: 'Yes. I need a login or a trial, and a test account with no customer data in it. I read the docs, try the feature myself and write the script from what I saw. I only make claims I have tested or that you can back up.',
+  },
+  {
+    q: 'Can you show code on camera?',
+    a: 'Yes. I maintained client libraries as a developer advocate, so I can write a small example, run it and explain it. If there is code in the video, it ran.',
+  },
+  {
+    q: 'Can you work with an unreleased feature?',
+    a: 'Yes. I keep unreleased features, logins and internal details private. If you need an NDA, send it with your brief.',
+  },
+  {
+    q: 'How much does a tech UGC video cost?',
+    a: 'It depends on how many videos you need, how technical they are and where they will run. Every quote is a fixed price that spells out the usage rights, so the number you approve is the number you pay.',
+  },
+  {
+    q: 'Can we run the video as an ad?',
+    a: 'Yes. Organic use on your own accounts and website comes with every video. Paid ads on LinkedIn, Meta, TikTok or YouTube are licensed for a set period, and you can renew it.',
+  },
+];
+---
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage="/assets/og/ugc-tech.jpg"
+  ogImageAlt="Share card: UGC videos for tech companies, from someone who reads the docs. Made by a former developer advocate."
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  ogImageType="image/jpeg"
+  overlayHeader={true}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${SITE}/ugc/tech/#service`,
+        name: 'UGC video for tech companies',
+        serviceType: 'UGC video production',
+        description: pageDescription,
+        url: `${SITE}/ugc/tech/`,
+        image: `${SITE}/assets/og/ugc-tech.jpg`,
+        provider: PERSON_REF,
+        areaServed: 'Worldwide',
+        audience: { '@type': 'BusinessAudience', audienceType: 'Software and technology companies' },
+        availableChannel: { '@type': 'ServiceChannel', serviceUrl: `${SITE}/ugc/tech/#brief` },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Tech UGC formats',
+          itemListElement: FORMATS.map((f) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: f.title, description: f.body },
+          })),
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE}/ugc/tech/#faq`,
+        mainEntity: FAQS.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
+  })} />
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero ugc-hero tech-hero" aria-labelledby="tech-hero-title">
+    <div class="hero-image">
+      <picture>
+        <source media="(max-width: 899px)" srcset="/assets/ugc-tech-hero-mobile.jpg" width="900" height="900">
+        <img src="/assets/consulting-card.jpg" alt="Aydrian leaning on a ledge on a neon-lit Tokyo street at night, wearing glasses, a gray hoodie and a Remix crossbody bag." width="1600" height="1067" fetchpriority="high">
+      </picture>
+    </div>
+
+    <div class="container hero-inner">
+      <h1 id="tech-hero-title" class="hero-title rise" data-delay="1">
+        UGC videos for tech companies, from someone who <em>reads the docs.</em>
+      </h1>
+      <p class="hero-tagline rise" data-delay="2">
+        I spent more than ten years as a developer advocate. I'll sign up, use your product and show it working on camera, in words your buyers understand.
+      </p>
+      <div class="hero-cta rise" data-delay="3">
+        <a class="btn btn-primary btn-lg" href="#brief" data-ugc-cta="tech_hero_send_brief">
+          Send a brief
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="mailto:howdy@itsaydrian.com?subject=Tech%20UGC%20rates" data-ugc-cta="tech_hero_ask_rates">Ask for rates</a>
+      </div>
+      <p class="ugc-location rise" data-delay="3">
+        <svg class="ugc-location-pin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+        In {placesText} through {UGC_ON_LOCATION.through}. Software needs no shipping.
+      </p>
+    </div>
+
+    <a href="#sample" class="hero-scroll" aria-label="Scroll to the sample video plan">Read on</a>
+  </section>
+
+  {TECH_OFFER && offerEnds && offerOpen && (
+    <aside class="tech-offer" aria-label="Current availability" data-offer-ends={offerEnds.toISOString()}>
+      <div class="container tech-offer-inner">
+        <p>
+          <strong>I'm taking {TECH_OFFER.spots} tech videos in January.</strong>{' '}
+          Book by {formatDay(TECH_OFFER.bookBy)} and you'll have the finished files by {formatDay(TECH_OFFER.deliverBy)}.
+        </p>
+        <a class="btn-link" href="#brief" data-ugc-cta="tech_offer_send_brief">Ask for a spot</a>
+      </div>
+    </aside>
+  )}
+
+  <!-- ============================== SAMPLE ============================== -->
+  <section class="section" id="sample" aria-labelledby="sample-heading">
+    <div class="container">
+      <header class="section-head rise">
+        <h2 id="sample-heading" class="h2">How I'd explain <em>a webhook.</em></h2>
+        <p class="lede">This is a sample plan for a 30-second video, so you can see how I'd handle a technical product. You get a plan like this to approve before I film.</p>
+      </header>
+
+      <ol class="storyboard" role="list">
+        <li class="rise" data-delay="1">
+          <div class="frame" role="img" aria-label="Frame one: an app checks an orders address five times and gets the answer 'nothing new' each time. The caption reads: Any news? Any news?">
+            <div class="frame-log" aria-hidden="true">
+              {['09:00:00', '09:00:04', '09:00:08', '09:00:12', '09:00:16'].map((time) => (
+                <p><span>{time}</span> GET /orders <b>nothing new</b></p>
+              ))}
+            </div>
+            <p class="frame-caption" aria-hidden="true">Any news? Any news?</p>
+          </div>
+          <h3>Hook <span>0 to 5 seconds</span></h3>
+          <p>"Your app asks the same question every four seconds. The answer is almost always no."</p>
+        </li>
+        <li class="rise" data-delay="2">
+          <div class="frame" role="img" aria-label="Frame two: a form with a Send button, and the message it sends: POST /webhook, 200 OK. The caption reads: Something happened. Here it is.">
+            <div class="frame-form" aria-hidden="true">
+              <i></i><i></i><i class="tall"></i>
+              <span class="frame-send">Send</span>
+            </div>
+            <div class="frame-log is-ok" aria-hidden="true"><p>POST /webhook <b>200 OK</b></p></div>
+            <p class="frame-caption" aria-hidden="true">Something happened. Here it is.</p>
+          </div>
+          <h3>Demo <span>5 to 22 seconds</span></h3>
+          <p>"A webhook flips that. When something happens, the other service sends you the details right away. Watch. I submit this form."</p>
+        </li>
+        <li class="rise" data-delay="3">
+          <div class="frame" role="img" aria-label="Frame three: a phone lock screen at 9:41 with a new notification that says New brief, just now. The caption reads: The update comes to you.">
+            <div class="frame-phone" aria-hidden="true">
+              <span class="frame-clock">9:41</span>
+              <span class="frame-note"><b>New brief</b><small>just now</small></span>
+            </div>
+            <p class="frame-caption" aria-hidden="true">The update comes to you.</p>
+          </div>
+          <h3>Payoff <span>22 to 30 seconds</span></h3>
+          <p>"And my phone buzzes. Your app can stop asking, because the update comes to it."</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================== FORMATS ============================== -->
+  <section class="section section-soft" id="formats" aria-labelledby="formats-heading">
+    <div class="container">
+      <header class="section-head rise">
+        <h2 id="formats-heading" class="h2">What I make for <em>tech teams.</em></h2>
+        <p class="lede">Most videos run 30 to 60 seconds, vertical and captioned, for LinkedIn, TikTok, Reels, Shorts or your ad account.</p>
+      </header>
+
+      <ul class="ugc-formats" role="list">
+        {FORMATS.map((f, i) => (
+          <li class="ugc-format rise" data-delay={String((i % 3) + 1)}>
+            <h3>{f.title}</h3>
+            <p>{f.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== WHY ME ============================== -->
+  <section class="section" id="why" aria-labelledby="why-heading">
+    <div class="container ugc-why">
+      <header class="section-head rise">
+        <h2 id="why-heading" class="h2">I've been on <em>your side of this.</em></h2>
+      </header>
+      <div class="ugc-why-body">
+        <p class="rise" data-delay="1">
+          As a developer advocate, I worked between marketing, product and engineering. I maintained the Node.js client library at SparkPost, live coded on Twitch at MongoDB and started a live streaming show at Courier.
+        </p>
+        <p class="rise" data-delay="2">
+          So you won't have to explain your product from scratch, and your engineers won't have to fix my script. I still write <a href="/consulting/">software and developer content</a> today.
+        </p>
+        <ul class="card-meta rise" data-delay="3" role="list" aria-label="Companies where I worked in developer relations">
+          <li class="pill">SparkPost</li>
+          <li class="pill">MongoDB</li>
+          <li class="pill">Pulumi</li>
+          <li class="pill">Courier</li>
+          <li class="pill">Cockroach Labs</li>
+          <li class="pill">Tabnine</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== ON CAMERA ============================== -->
+  <section class="section section-soft" id="work" aria-labelledby="work-heading">
+    <div class="container">
+      <header class="section-head rise">
+        <h2 id="work-heading" class="h2">What I'm like <em>on camera.</em></h2>
+        <p class="lede">
+          {TECH_CLIPS.length > 0
+            ? 'I wrote, shot and edited each of these.'
+            : <>I wrote, shot and edited each of these. They're travel and product videos, and you'd get the same delivery for your software.</>}
+          {' '}There are more on my <a href="/ugc/">main UGC page</a>.
+        </p>
+      </header>
+
+      <ul class="ugc-grid" role="list">
+        {clips.map((clip, i) => (
+          <li class="ugc-clip rise" id={`clip-${clip.slug}`} data-delay={String((i % 3) + 1)}>
+            <ShortEmbed id={clip.youtubeId} title={clip.title} poster={`/assets/ugc/${clip.slug}.jpg`} posterAlt={clip.posterAlt} />
+            <div class="ugc-clip-body">
+              <span class="ugc-clip-format">{clip.format}</span>
+              <h3>{clip.title}</h3>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== PROCESS ============================== -->
+  <section class="section" id="process" aria-labelledby="process-heading">
+    <div class="container">
+      <header class="section-head rise">
+        <h2 id="process-heading" class="h2">How a project <em>works.</em></h2>
+      </header>
+
+      <ol class="ugc-steps" role="list">
+        <li class="rise" data-delay="1">
+          <span class="ugc-step-num" aria-hidden="true">01</span>
+          <h3>Brief and quote</h3>
+          <p>Tell me what the video should do and where it will run. I reply with a fixed price and the usage terms.</p>
+        </li>
+        <li class="rise" data-delay="2">
+          <span class="ugc-step-num" aria-hidden="true">02</span>
+          <h3>Access</h3>
+          <p>You send a test login, the docs and any claims I should avoid. I use the product before I write anything.</p>
+        </li>
+        <li class="rise" data-delay="3">
+          <span class="ugc-step-num" aria-hidden="true">03</span>
+          <h3>Script</h3>
+          <p>You approve the script and the plan for each shot. This is the time to have an engineer check it.</p>
+        </li>
+        <li class="rise" data-delay="4">
+          <span class="ugc-step-num" aria-hidden="true">04</span>
+          <h3>First cut and delivery</h3>
+          <p>I film, record the screen and send a captioned cut. One round of revisions is included.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================== USAGE ============================== -->
+  <section class="section section-soft" id="usage" aria-labelledby="usage-heading">
+    <div class="container">
+      <header class="section-head rise">
+        <h2 id="usage-heading" class="h2">Usage rights <em>and add-ons.</em></h2>
+        <p class="lede">Every quote spells out where the video can run, for how long, and what each option costs.</p>
+      </header>
+
+      <dl class="ugc-usage">
+        <div class="ugc-usage-row rise" data-delay="1">
+          <dt>Organic</dt>
+          <dd>Post it on your own social accounts and website. Included with every video.</dd>
+        </div>
+        <div class="ugc-usage-row rise" data-delay="2">
+          <dt>Paid ads</dt>
+          <dd>Run it as an ad on LinkedIn, Meta, TikTok or YouTube for a set period, then renew if it's working.</dd>
+        </div>
+        <div class="ugc-usage-row rise" data-delay="3">
+          <dt>Ads from my account</dt>
+          <dd>Run the ad from my account, so it shows up in feeds as my post.</dd>
+        </div>
+        <div class="ugc-usage-row rise" data-delay="4">
+          <dt>Raw footage</dt>
+          <dd>Every usable clip and screen recording, so your editors can cut their own versions.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================== BRIEF FORM ============================== -->
+  <section class="section" id="brief" aria-labelledby="brief-heading">
+    <div class="container ugc-brief">
+      <header class="section-head rise">
+        <h2 id="brief-heading" class="h2">Send me <em>a brief.</em></h2>
+        <p class="lede">
+          Rough is fine. A link to your product and one sentence about the goal is enough to start. Prefer email? Write to{' '}
+          <a href="mailto:howdy@itsaydrian.com?subject=Tech%20UGC%20brief">howdy@itsaydrian.com</a>.
+        </p>
+      </header>
+
+      <UgcBriefForm
+        formId="ugc_tech_brief"
+        deliverables={DELIVERABLE_OPTIONS}
+        usage={USAGE_OPTIONS}
+        budgets={BUDGET_OPTIONS}
+        timelinePlaceholder="e.g. live within 3 weeks"
+        messagePlaceholder="Which product or feature is it, who is it for, and what should a viewer do after watching?"
+      />
+    </div>
+  </section>
+
+  <!-- ============================== FAQ ============================== -->
+  <section class="section section-soft" id="faq" aria-labelledby="faq-heading">
+    <div class="container ugc-faq">
+      <header class="section-head rise">
+        <h2 id="faq-heading" class="h2">Questions tech teams <em>ask.</em></h2>
+      </header>
+      <div class="ugc-faq-list">
+        {FAQS.map((f, i) => (
+          <details class="ugc-faq-item rise" data-delay={String((i % 3) + 1)} open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import '../../scripts/ugc';
+
+  // The page is static, so hide the offer here once its booking date has passed.
+  const offer = document.querySelector<HTMLElement>('[data-offer-ends]');
+  if (offer && Date.parse(offer.dataset.offerEnds ?? '') < Date.now()) offer.hidden = true;
+</script>
+
+<style>
+  /* ---------- Hero ---------- */
+  /* Keep Aydrian, who stands just right of center in this photo, in frame. */
+  .tech-hero .hero-image img { object-position: 53% 30%; }
+
+  @media (max-width: 899px) {
+    .tech-hero .hero-image img { object-position: 50% 12%; }
+  }
+
+  /* ---------- Offer ---------- */
+  .tech-offer {
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .tech-offer[hidden] { display: none; }
+
+  .tech-offer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-8);
+    padding-block: var(--space-6);
+  }
+
+  .tech-offer p { margin: 0; color: var(--ink-soft); line-height: 1.5; }
+  .tech-offer strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Storyboard ---------- */
+  .storyboard {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-10) var(--space-8);
+  }
+
+  @media (max-width: 720px) {
+    .storyboard { grid-template-columns: 1fr; max-width: 340px; margin-inline: auto; }
+  }
+
+  .storyboard h3 {
+    margin-top: var(--space-6);
+    font-family: var(--font-display);
+    font-size: var(--fs-24);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .storyboard h3 span {
+    margin-left: var(--space-2);
+    font-family: var(--font-body);
+    font-size: var(--fs-14);
+    color: var(--ink-faint);
+  }
+
+  .storyboard li > p {
+    margin-top: var(--space-2);
+    font-size: var(--fs-16);
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  /* Each frame is a drawn phone screen, so it stays dark in both themes. */
+  .frame {
+    aspect-ratio: 4 / 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    border-radius: var(--r-lg);
+    background: #0f1319;
+    color: #f4efee;
+    box-shadow: var(--shadow-md);
+    outline: 1px solid rgba(244, 239, 238, 0.12);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .frame-log {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: clamp(0.6875rem, 1vw, 0.8125rem);
+    line-height: 1.5;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .frame-log p { margin: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-2); }
+  .frame-log span { color: rgba(244, 239, 238, 0.55); }
+  .frame-log b { margin-left: auto; font-weight: 500; color: #ff9a7d; }
+  .frame-log.is-ok b { color: #8fd6b4; }
+
+  .frame-form { display: grid; gap: var(--space-3); }
+
+  .frame-form i {
+    height: 30px;
+    border: 1px solid rgba(244, 239, 238, 0.28);
+    border-radius: var(--r-sm);
+  }
+
+  .frame-form i.tall { height: 64px; }
+
+  .frame-send {
+    justify-self: start;
+    padding: var(--space-2) var(--space-6);
+    border-radius: var(--r-pill);
+    background: #f4efee;
+    color: #14110e;
+    font-size: var(--fs-14);
+    font-weight: 600;
+  }
+
+  .frame-phone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .frame-clock {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    line-height: 1;
+  }
+
+  .frame-note {
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--r-md);
+    background: rgba(244, 239, 238, 0.16);
+    font-size: var(--fs-14);
+  }
+
+  .frame-note b { font-weight: 600; }
+  .frame-note small { font-size: var(--fs-12); color: rgba(244, 239, 238, 0.7); }
+
+  .frame-caption {
+    position: absolute;
+    inset: auto var(--space-4) var(--space-6);
+    margin: 0;
+    text-align: center;
+    font-size: var(--fs-16);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .frame { padding-bottom: var(--space-16); }
+
+  #work .lede a { color: var(--accent); }
+</style>
