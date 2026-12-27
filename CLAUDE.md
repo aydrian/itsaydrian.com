@@ -63,7 +63,7 @@ Personal site for ItsAydrian LLC. Astro 7 site with Cloudflare Workers adapter. 
 - `.eyebrow` — small uppercase label
 - `.lede` — large intro paragraph
 - `.body`, `.body-sm` — body text
-- `.jp` — Japanese text styling
+- `.jp` — Japanese text styling; always pair it with `lang="ja"`
 
 ### Buttons
 - `.btn`, `.btn-primary`, `.btn-hot`, `.btn-ghost`, `.btn-link`
